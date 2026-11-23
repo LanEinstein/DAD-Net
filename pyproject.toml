@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dadnet-mer"
+version = "0.1.0"
+description = "Distribution-aligned dual-stream learning of macro expression priors for micro expression recognition"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Lan Zhang" },
+    { name = "Xiankai Lu" },
+    { name = "Qi Zhang" },
+    { name = "Tianhuan Huang" },
+    { name = "Lei Chen" },
+    { name = "Xianye Ben", email = "benxianye@gmail.com" },
+]
+keywords = [
+    "micro-expression recognition",
+    "optical flow",
+    "knowledge distillation",
+    "sliced-wasserstein distance",
+    "transfer learning",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.2", "torchvision>=0.17", "numpy>=1.24", "pandas>=2", "adabelief-pytorch==0.2.1"]
+
+[project.optional-dependencies]
+prepare = ["opencv-contrib-python-headless>=4.8", "dlib>=19.24"]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/LanEinstein/DAD-Net"
+
+[tool.setuptools]
+packages = ["dadnet"]
