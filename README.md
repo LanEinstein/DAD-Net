@@ -13,7 +13,7 @@ Lan Zhang<sup>1,2</sup>, Xiankai Lu<sup>3,4</sup>, Qi Zhang<sup>1,2</sup>, Tianh
 [![PyTorch 2.2+](https://img.shields.io/badge/PyTorch-2.2%2B-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F.svg)](LICENSE)
 
-[Overview](#overview) &middot; [Results](#main-results) &middot; [Structure](#repository-structure) &middot; [Installation](#installation) &middot; [Data Preparation](#data-preparation) &middot; [Training](#training) &middot; [Prediction](#prediction) &middot; [Verification](#verification) &middot; [Citation](#citation)
+[Overview](#overview) &middot; [Results](#main-results) &middot; [Baselines](#baseline-implementations) &middot; [Structure](#repository-structure) &middot; [Installation](#installation) &middot; [Data Preparation](#data-preparation) &middot; [Training](#training) &middot; [Prediction](#prediction) &middot; [Verification](#verification) &middot; [Citation](#citation)
 
 </div>
 
@@ -48,6 +48,27 @@ Three-class UF1 scores reported in the manuscript across three random seeds (`14
 | **DAD-Net (Selected GSWD)** | **0.8793 &plusmn; 0.0273** | **0.8214 &plusmn; 0.0131** | **0.5549 &plusmn; 0.0253** |
 | *Gain over plain student (R4 &minus; R1)* | *+0.0246* | *+0.0455* | *+0.0463* |
 | *Relative gain over pointwise matching (R4 vs. R3)* | *+2.45%* | *+5.24%* | *+8.55%* |
+
+---
+
+## Baseline Implementations
+
+The following links point to code released by the authors of methods compared in Table II. The table follows the order of the manuscript.
+
+| Method | Publication | Official implementation |
+| --- | --- | --- |
+| MDMO | TAFFC 2016 | [Source archive (ZIP)](https://cg.cs.tsinghua.edu.cn/people/~Yongjin/variant_MDMO_code.zip) |
+| S-MDMO | TAFFC 2021 | [Source archive (ZIP)](https://cg.cs.tsinghua.edu.cn/people/~Yongjin/source-code-sparse-MDMO.zip) |
+| MMNet | IJCAI 2022 | [muse1998/MMNet](https://github.com/muse1998/MMNet) |
+| Micron-BERT | CVPR 2023 | [uark-cviu/Micron-BERT](https://github.com/uark-cviu/Micron-BERT) |
+| SR (SRMCL) | TAFFC 2024 | [pakchoi-php/SRMCL](https://github.com/pakchoi-php/SRMCL) |
+| CausalNet | ICCV 2025 | [tony19980810/CausalNet](https://github.com/tony19980810/CausalNet) |
+| FED (FED-PsyAU) | ICCV 2025 | [MELABIPCAS/FED-PsyAU](https://github.com/MELABIPCAS/FED-PsyAU) |
+| MOL | TPAMI 2025 | [CYF-cuber/MOL](https://github.com/CYF-cuber/MOL) |
+| TSFmicro | PR 2026 | [Cross-Innovation-Lab/TSFmicro](https://github.com/Cross-Innovation-Lab/TSFmicro) |
+| CKTL | TAFFC 2026 | [benxianyeteam/macro_micro-main](https://github.com/benxianyeteam/macro_micro-main) |
+| D-FACE | ICLR 2026 | [KinopioIsAllIn/D-FACE](https://github.com/KinopioIsAllIn/D-FACE) |
+| GAMDSS | TAFFC 2026 | [Cross-Innovation-Lab/GAMDSS](https://github.com/Cross-Innovation-Lab/GAMDSS) |
 
 ---
 
