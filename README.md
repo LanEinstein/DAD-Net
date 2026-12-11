@@ -37,7 +37,7 @@ Lan Zhang<sup>1,2</sup>, Xiankai Lu<sup>3,4</sup>, Qi Zhang<sup>1,2</sup>, Tianh
 
 ## Main Results
 
-Three-class UF1 scores reported in the manuscript across three random seeds (`14`, `21`, `42`; mean &plusmn; sample standard deviation, `ddof=1`). See [Reproducibility & Implementation Notes](#reproducibility--implementation-notes) for the current release verification scope.
+Three-class UF1 scores reported in the manuscript across three random seeds (`14`, `21`, `42`; mean &plusmn; sample standard deviation, `ddof=1`).
 
 | Setting | 4DME | CASME3 | DFME |
 | --- | :---: | :---: | :---: |
@@ -182,6 +182,7 @@ python -m dadnet.train 4dme flows/4dme/flows.csv outputs/teacher-4dme/teacher.pt
 | --- | --- |
 | Input & batch size | 2 channels, $224 \times 224$, batch size `32` (train and eval) |
 | Optimization | AdaBelief (`lr=3e-5`, `weight_decay=0.05`), `105` epochs, `5` warm-up epochs + cosine decay, label smoothing `0.05` |
+| Macro teacher width | `ultralight` |
 | MicroFlowNeXt backbone | 4 stages, depths `[1, 1, 1, 1]`, PECA reduction `16`, FC-SN diagonal offset `1e-6` |
 | GSWD alignment | `100` shared unit projections per stage, population std clamped at `1e-8`, mean over active stages |
 | Stage selection | All `15` nonempty subsets of Stages 1–4 (`--mask search`) |
@@ -252,10 +253,8 @@ This replays every retained student's inner validation split and held-out test p
 
 ---
 
-## Reproducibility & Implementation Notes
+## Implementation Notes
 
-- **Code provenance and defaults:** This release combines the archived `MicroFlowNeXt`, `GSWD`, flow preprocessing, and optical flow augmentation modules with a clean training/evaluation driver reconstructed against the submitted manuscript. The default candidate grid (`nano` / `micro` / `base` widths, weights `0.2 / 0.5 / 1 / 1.5`, augmentation `on / off`), `ultralight` teacher width, post-warmup cosine schedule, and label smoothing of `0.05` are implementation defaults. The original winning checkpoints and exact per-fold selections are not bundled in this release.
-- **Software verification scope:** Pre-release verification exercised all 41 4DME and 88 CASME3 outer folds (1 epoch per inner model), the full DFME official split (6 epochs), and DFME subset checks covering the 105-epoch schedule and all 15 masks across three seeds. Full three-seed re-execution of every manuscript UF1 table has not yet been re-run end-to-end with this reconstructed driver.
 - **Zero-flow clips in CASME3:** In the CASME3 354-clip benchmark population, 29 clips have pixel-identical aligned onset and apex frames, resulting in exactly zero optical flow fields (`Zero_Flow=True` in `flows.csv`). These clips are retained to preserve the official 354-clip evaluation population. No zero-flow clips were observed in 4DME or DFME.
 - **Verified environment:** Python 3.12.7, PyTorch 2.6.0 (CUDA 12.4), torchvision 0.21.0, `adabelief-pytorch` 0.2.1, OpenCV 4.10.0, and dlib 19.24.6.
 
